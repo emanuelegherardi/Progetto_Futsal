@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FutsalToscana C1 — Recensioni Campi</title>
+<link rel="stylesheet" href="ToscanaRecensioni.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="hg" x1="0%" x2="100%"><stop offset="50%" stop-color="#f0a500"/><stop offset="50%" stop-color="#d8d5ce"/></linearGradient></defs></svg>
+
+<header>
+  <div class="nav-inner">
+    <a class="logo" href="#">Futsal<span>Toscana</span> <span class="badge">Serie C1</span></a>
+    <nav><a href="#campi">Campi</a><a href="#classifica">Classifica</a><a href="http://localhost:8081/futsaltoscana/login.jsp" class="nav-login-btn">Area Admin</a></nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-tag">Campionato Regionale Toscano 2025/26</div>
+  <h1>Recensioni dei<br><em>Campi da Futsal</em></h1>
+  <p>La voce autentica di tifosi e giocatori sui palazzetti della Serie C1 toscana.</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><span class="num" id="ht">14</span><span class="lbl">Squadre</span></div>
+    <div class="hero-stat"><span class="num" id="hr">0</span><span class="lbl">Recensioni</span></div>
+    <div class="hero-stat"><span class="num" id="ha">—</span><span class="lbl">Media voti</span></div>
+  </div>
+</div>
+
+<div class="container">
+  <div id="classifica">
+    <div class="section-title">🏆 Top Campi del Momento</div>
+    <div class="section-subtitle">I palazzetti con le valutazioni più alte secondo i nostri utenti</div>
+    <div class="podium" id="podium"></div>
+  </div>
+
+  <div id="campi" style="margin-top:3rem">
+    <div class="section-title">Tutti i Campi</div>
+    <div class="section-subtitle">14 squadre iscritte — Serie C1 Futsal Toscana 2025/26 · Fonte: pallaalcentro.org</div>
+    <div class="filter-bar">
+      <label>Provincia:</label>
+      <button class="filter-btn active" onclick="filt('all',this)">Tutte</button>
+        <button class="filter-btn" onclick="filt('Arezzo',this)">Arezzo</button>
+       <button class="filter-btn" onclick="filt('Firenze',this)">Firenze</button>
+      <button class="filter-btn" onclick="filt('Pistoia',this)">Pistoia</button>
+      <button class="filter-btn" onclick="filt('Pisa',this)">Pisa</button>
+      <button class="filter-btn" onclick="filt('Lucca',this)">Lucca</button>
+      <button class="filter-btn" onclick="filt('Siena',this)">Siena</button>
+      <button class="filter-btn" onclick="filt('Massa-Carrara',this)">Massa</button>
+      <input class="search-input" type="text" placeholder="Cerca squadra o campo…" oninput="srch(this.value)">
+    </div>
+    <div class="cards-grid" id="grid"></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="mo" onclick="cmo(event)">
+  <div class="modal">
+    <div class="mhdr" id="mhdr">
+      <button class="mcls" onclick="cm()">✕</button>
+      <h2 id="mtn"></h2><p id="mfi"></p>
+    </div>
+    <div class="mbody">
+      <div class="mrating">
+        <div class="bigr" id="mbr">—</div>
+        <div class="rbars">
+          <div class="brow"><span style="width:82px">Pavimento</span><div class="btrack"><div class="bfill" id="bp" style="width:0%"></div></div><span class="bval" id="vp">—</span></div>
+          <div class="brow"><span style="width:82px">Spogliatoi</span><div class="btrack"><div class="bfill" id="bs" style="width:0%"></div></div><span class="bval" id="vs">—</span></div>
+          <div class="brow"><span style="width:82px">Gradinata</span><div class="btrack"><div class="bfill" id="bg" style="width:0%"></div></div><span class="bval" id="vg">—</span></div>
+          <div class="brow"><span style="width:82px">Parcheggio</span><div class="btrack"><div class="bfill" id="bpa" style="width:0%"></div></div><span class="bval" id="vpa">—</span></div>
+        </div>
+      </div>
+      <div class="rfh3">Scrivi una Recensione</div>
+      <div class="frow"><label>Il tuo nome</label><input id="fn" placeholder="Es. Marco R."></div>
+      <div class="frow"><label>Voto generale</label>
+        <div class="spicker" id="sp">
+          <svg class="spick" viewBox="0 0 24 24" onclick="ss(1)"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+          <svg class="spick" viewBox="0 0 24 24" onclick="ss(2)"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+          <svg class="spick" viewBox="0 0 24 24" onclick="ss(3)"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+          <svg class="spick" viewBox="0 0 24 24" onclick="ss(4)"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+          <svg class="spick" viewBox="0 0 24 24" onclick="ss(5)"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+        </div>
+      </div>
+      <div class="minirats">
+        <div><div class="mrlbl">Pavimento</div><div class="msrow" id="msp"></div></div>
+        <div><div class="mrlbl">Spogliatoi</div><div class="msrow" id="mss"></div></div>
+        <div><div class="mrlbl">Gradinata</div><div class="msrow" id="msg"></div></div>
+        <div><div class="mrlbl">Parcheggio</div><div class="msrow" id="mspa"></div></div>
+      </div>
+      <div class="frow"><label>La tua recensione</label><textarea id="ft" placeholder="Racconta la tua esperienza in questo palazzetto…"></textarea></div>
+      <button class="bsub" onclick="sub()">Pubblica Recensione</button>
+      <div class="rvlist">
+        <h3>Recensioni degli Utenti (<span id="rc">0</span>)</h3>
+        <div id="rvs"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">✓ Recensione pubblicata!</div>
+
+<footer>
+  <strong>FutsalToscana C1</strong> — Recensioni campi Serie C1 Futsal Toscana<br>
+  Sito non ufficiale, creato da Gherardi Emanuele.</br>
+</footer>
+
+<script>
+const BASE_URL = 'http://localhost:8081/futsaltoscana/api';
+
+let TEAMS = [];
+let CID = null;
+let CUR_TEAM = null;
+
+let CS = 0;
+let MS = {p:0,s:0,g:0,pa:0};
+let AF = 'all';
+
+ let SQ = '';
+
+const poly = 'points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"';
+  const MONTHS = ['Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Agosto','Settembre','Ottobre','Novembre','Dicembre'];
+
+function starsH(r, sz=14){
+  let h='';
+  for(let i=1;i<=5;i++){
+    let f = r>=i ? '#f0a500' : (r>=i-0.5 ? 'url(#hg)' : '#d8d5ce');
+    h += `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24"><polygon ${poly} fill="${f}"/></svg>`;
+  }
+  return `<div style="display:flex;gap:2px">${h}</div>`;
+}
+
+function fmtData(isoDate){
+  if(!isoDate) return '';
+  const d = new Date(isoDate);
+  return `${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+}
+
+async function loadSquadre(){
+  const params = new URLSearchParams();
+  if(AF !== 'all') params.set('provincia', AF);
+  if(SQ) params.set('q', SQ);
+  const url = `${BASE_URL}/squadre` + (params.toString() ? '?'+params : '');
+  const res = await fetch(url);
+   if(!res.ok) throw new Error('Errore caricamento squadre');
+  return res.json();
+}
+
+	async function loadSquadra(id){
+	  const res = await fetch(`${BASE_URL}/squadre/${id}`);
+	  if(!res.ok) throw new Error('Squadra non trovata');
+	  return res.json();
+	}
+
+	async function loadStats(){
+	  const res = await fetch(`${BASE_URL}/stats`);
+	  if(!res.ok) throw new Error('Errore statistiche');
+	  return res.json();
+	}
+
+async function postRecensione(squadraId, payload){
+  const res = await fetch(`${BASE_URL}/squadre/${squadraId}/recensioni`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  });
+  if(!res.ok){
+    const err = await res.json().catch(()=>({}));
+    throw new Error(err.detail || 'Errore pubblicazione recensione');
+  }
+  return res.json();
+}
+
+function renderGrid(){
+  const g = document.getElementById('grid');
+  const ts = TEAMS.filter(t =>
+    (AF==='all' || t.provincia===AF) &&
+    (!SQ || t.nome.toLowerCase().includes(SQ) ||
+            t.campo.toLowerCase().includes(SQ) ||
+            t.citta.toLowerCase().includes(SQ))
+  );
+  if(!ts.length){ g.innerHTML='<div class="empty">Nessun campo trovato.</div>'; return; }
+  g.innerHTML = ts.map(t => {
+    const a = t.mediaStelle ? t.mediaStelle.toFixed(1) : null;
+    const lt = t.ultimaRecensione;
+    return `<div class="card" onclick="om(${t.id})">
+      <div class="card-img" style="background:${t.colore}">
+        <div class="fp"></div>
+        <div class="card-prov">${t.provincia}</div>
+        <div>
+          <div class="card-tname">${t.nome}</div>
+          <div class="card-fsub">⚽ ${t.campo} · ${t.citta}</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-rrow">
+          ${starsH(a||0)}
+          <div><span class="rnum">${a||'—'}</span><span class="rcnt">(${t.totaleRecensioni} rec.)</span></div>
+        </div>
+        <div class="card-meta">
+          <div class="mchip">📍 ${t.citta}</div>
+          <div class="mchip">🗓 C1 2025/26</div>
+        </div>
+        ${lt
+          ? `<div class="card-quote">${lt.testo.slice(0,90)}…</div>`
+          : `<div class="card-quote" style="color:#c0bdb5;font-style:normal;border-left-color:#e0ddd6">Ancora nessuna recensione.</div>`}
+        <div class="card-footer">
+          <span class="rby">${lt ? '— '+lt.nome : ''}</span>
+          <button class="btn-rec" onclick="event.stopPropagation();om(${t.id})">Recensisci</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderPodium(podio){
+  const el = document.getElementById('podium');
+  if(!podio || !podio.length){
+    el.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:var(--grigio-medio);padding:2rem;font-size:0.9rem">Ancora nessuna recensione — sii il primo a valutare un campo!</div>';
+    return;
+  }
+  const mc=['m1','m2','m3'], mn=['1°','2°','3°'];
+  el.innerHTML = podio.map((p,i) => `
+    <div class="pcrd ${i===0?'first':''}" onclick="om(${p.squadraId})">
+      <div class="pmedal ${mc[i]}">${mn[i]}</div>
+      <div class="pteam">${p.nome}</div>
+      <div class="pfield">${p.campo} · ${p.citta}</div>
+      <div class="pscore">${p.mediaStelle.toFixed(1)}<span> / 5</span></div>
+      <div style="display:flex;justify-content:center;margin-top:7px">${starsH(p.mediaStelle,13)}</div>
+    </div>`).join('');
+}
+
+function updateStats(stats){
+  document.getElementById('hr').textContent = stats.totaleRecensioni;
+  document.getElementById('ha').textContent = stats.mediaGlobale ? stats.mediaGlobale.toFixed(1) : '—';
+}
+
+function filt(p, btn){
+  AF = p;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderGrid();
+}
+
+function srch(q){
+  SQ = q.toLowerCase();
+  renderGrid();
+}
+
+async function om(id){
+  CID = id; CS = 0; MS = {p:0,s:0,g:0,pa:0};
+
+	  // Apri subito il modal con ind. di caricamento
+	   document.getElementById('mtn').textContent = '…';
+	  document.getElementById('mfi').textContent = '';
+	  document.getElementById('mbr').textContent = '…';
+	  document.getElementById('rvs').innerHTML = '<p style="color:var(--grigio-medio);font-size:0.83rem;padding:0.4rem 0">Caricamento…</p>';
+	  document.getElementById('mo').classList.add('open');
+	  document.body.style.overflow = 'hidden';
+
+  // Reset form
+  document.getElementById('fn').value = '';
+	document.getElementById('ft').value = '';
+		document.querySelectorAll('.spick').forEach(s => s.classList.remove('on'));
+  ['p','s','g','pa'].forEach(k => {
+    document.getElementById('ms'+k).innerHTML = Array.from({length:5},(_,i) =>
+      `<svg class="ms" viewBox="0 0 24 24" onclick="sms('${k}',${i+1})"><polygon ${poly}/></svg>`).join('');
+  });
+
+  try {
+    CUR_TEAM = await loadSquadra(id);
+		document.getElementById('mtn').textContent = CUR_TEAM.nome;
+		document.getElementById('mfi').textContent = `${CUR_TEAM.campo} · ${CUR_TEAM.info}`;
+    document.getElementById('mhdr').style.background = CUR_TEAM.colore;
+    updMR(CUR_TEAM);
+    rendRvs(CUR_TEAM);
+  } catch(e){
+    document.getElementById('rvs').innerHTML = `<p style="color:#c0392b;font-size:0.83rem;padding:0.4rem 0">Errore nel caricamento: ${e.message}</p>`;
+  }
+}
+
+function updMR(t){
+  document.getElementById('mbr').textContent = t.mediaStelle ? t.mediaStelle.toFixed(1) : '—';
+  const map = [['p','mediaPavimento'],['s','mediaSpogliatoi'],['g','mediaGradinata'],['pa','mediaParcheggio']];
+  map.forEach(([k, key]) => {
+    const v = t[key];
+    document.getElementById('b'+k).style.width = v ? (v/5*100)+'%' : '0%';
+    document.getElementById('v'+k).textContent = v ? v.toFixed(1) : '—';
+  });
+}
+
+function rendRvs(t){
+  document.getElementById('rc').textContent = t.recensioni ? t.recensioni.length : (t.totaleRecensioni||0);
+  const list = t.recensioni || [];
+  document.getElementById('rvs').innerHTML = list.slice().reverse().map(r => {
+    const ini = r.nome.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+    return `<div class="ritem">
+      <div class="rmeta">
+        <div class="ravt">${ini}</div>
+        <div><div class="rname">${r.nome}</div><div class="rdate">${fmtData(r.dataRec)}</div></div>
+        <div class="rstars">${starsH(r.stelle,13)}</div>
+      </div>
+      <div class="rtxt">${r.testo}</div>
+    </div>`;
+  }).join('') || '<p style="color:var(--grigio-medio);font-size:0.83rem;padding:0.4rem 0">Ancora nessuna recensione. Sii il primo!</p>';
+}
+
+function cm(){ document.getElementById('mo').classList.remove('open'); document.body.style.overflow=''; }
+function cmo(e){ if(e.target===document.getElementById('mo')) cm(); }
+function ss(n){ CS=n; document.querySelectorAll('.spick').forEach((s,i)=>s.classList.toggle('on',i<n)); }
+function sms(k,v){ MS[k]=v; document.getElementById('ms'+k).querySelectorAll('.ms').forEach((s,i)=>s.classList.toggle('on',i<v)); }
+
+async function sub(){
+  const nome = document.getElementById('fn').value.trim();
+  const testo = document.getElementById('ft').value.trim();
+  if(!nome||!testo||!CS){ alert('Inserisci nome, stelle e testo della recensione.'); return; }
+
+  const btn = document.querySelector('.bsub');
+  btn.disabled = true;
+  btn.textContent = 'Pubblicazione…';
+
+  try {
+    await postRecensione(CID, {
+      nome,
+      testo,
+      stelle: CS,
+		pavimento: MS.p || CS,
+		spogliatoi: MS.s || CS,
+       gradinata: MS.g || CS,
+       parcheggio: MS.pa || CS
+    });
+
+    // Ricarica il dettaglio aggiornato dal server
+     CUR_TEAM = await loadSquadra(CID);
+     updMR(CUR_TEAM);
+    rendRvs(CUR_TEAM);
+
+    // Ricarica lista e statistiche
+    await init();
+
+    // Reset form
+    document.getElementById('fn').value='';
+      document.getElementById('ft').value='';
+      CS=0; MS={p:0,s:0,g:0,pa:0};
+    document.querySelectorAll('.spick').forEach(s=>s.classList.remove('on'));
+    ['p','s','g','pa'].forEach(k=>document.getElementById('ms'+k).querySelectorAll('.ms').forEach(s=>s.classList.remove('on')));
+
+    const to = document.getElementById('toast');
+    to.style.display='block';
+    setTimeout(()=>to.style.display='none', 2800);
+  } catch(e){
+    alert('Errore: ' + e.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Pubblica Recensione';
+  }
+}
+
+async function init(){
+  try {
+    // Carica squadre e statistiche in parallelo
+    const [squadre, stats] = await Promise.all([loadSquadre(), loadStats()]);
+     TEAMS = squadre;
+      renderGrid();
+     renderPodium(stats.podio);
+    updateStats(stats);
+  } catch(e){
+    document.getElementById('grid').innerHTML =
+      `<div class="empty">⚠️ Impossibile contattare il server (${e.message}).<br>Assicurati che il backend sia avviato su ${BASE_URL}.</div>`;
+  }
+}
+
+init();
+</script>
+</body>
+</html>

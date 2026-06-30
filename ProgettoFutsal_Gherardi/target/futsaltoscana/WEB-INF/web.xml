@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee
+                             https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+         version="6.0">
+
+  <display-name>FutsalToscana</display-name>
+
+  <!-- ===== CORS Filter ===== -->
+  <filter>
+    <filter-name>CorsFilter</filter-name>
+    <filter-class>it.futsaltoscana.filter.CorsFilter</filter-class>
+  </filter>
+  <filter-mapping>
+    <filter-name>CorsFilter</filter-name>
+    <url-pattern>/*</url-pattern>
+  </filter-mapping>
+
+  <!-- ===== GET /api/squadre  (lista con filtri) ===== -->
+  <!-- La corrispondenza esatta /api/squadre ha precedenza sul wildcard /api/squadre/* -->
+  <servlet>
+    <servlet-name>SquadreServlet</servlet-name>
+    <servlet-class>it.futsaltoscana.servlet.SquadreServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>SquadreServlet</servlet-name>
+    <url-pattern>/api/squadre</url-pattern>
+  </servlet-mapping>
+
+  <!-- ===== GET /api/squadre/{id}  +  POST /api/squadre/{id}/recensioni ===== -->
+  <servlet>
+    <servlet-name>SquadraDetailServlet</servlet-name>
+    <servlet-class>it.futsaltoscana.servlet.SquadraDetailServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>SquadraDetailServlet</servlet-name>
+    <url-pattern>/api/squadre/*</url-pattern>
+  </servlet-mapping>
+
+  <!-- ===== GET /api/stats ===== -->
+  <servlet>
+    <servlet-name>StatsServlet</servlet-name>
+    <servlet-class>it.futsaltoscana.servlet.StatsServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>StatsServlet</servlet-name>
+    <url-pattern>/api/stats</url-pattern>
+  </servlet-mapping>
+
+</web-app>
